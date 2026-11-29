@@ -43,7 +43,7 @@ Never write the report into the repository.
 
 ## Header
 
-Repository name, date, the scope you scanned, and a legend: solid box = module, dashed line = seam, red line = leak, thick dark box = deep module. No introduction paragraph.
+Repository name, date, the scope you scanned (the named area, or the history window used for hotspots), and a legend: solid box = module, dashed line = seam, red line = leak, thick dark box = deep module. No introduction paragraph.
 
 ## Candidate card
 
@@ -56,6 +56,7 @@ Each candidate is one `<article>` with:
 - **Problem**: one sentence.
 - **Solution**: one sentence.
 - **Wins**: bullets of six words or fewer, in vocabulary terms. "Locality: pricing bugs in one module." Not "cleaner code".
+- **History**: commit count and size for the hotspot, and the coupling share for any surprising pair, each with the command and date range that produced it (see [hotspots.md](hotspots.md)).
 - **Evidence**: three short lists: confirmed facts, inferences, unknowns. Every fact cites a file, a commit, or a test.
 - **Decision-record note** if the candidate conflicts with an existing record: one line on why it is worth reopening.
 
@@ -82,5 +83,6 @@ Use exactly: module, interface, implementation, depth, deep, shallow, seam, adap
 
 - The file is in the temp directory, not the repository.
 - No `src` or `href` points outside the file, except in-page anchors.
-- Every candidate has files, a deletion-test result, and an evidence section.
+- Every candidate has files, a deletion-test result, a history line, and an evidence section.
+- The report names code, not the people who wrote it.
 - Strength labels match the rules in the skill.

@@ -1,6 +1,6 @@
 # Design it twice
 
-Your first interface is rarely the best one (John Ousterhout, *A Philosophy of Software Design*). Use this when the user wants alternatives compared before choosing the interface for a deepened module. It uses the vocabulary in [../SKILL.md](../SKILL.md).
+Your first interface is rarely the best one. The name "design it twice" comes from John Ousterhout's *A Philosophy of Software Design* (see [sources.md](sources.md)). Use this when the user wants alternatives compared before choosing the interface for a deepened module. It uses the words in [vocabulary.md](vocabulary.md).
 
 ## 1. Frame the problem
 
