@@ -1,4 +1,0 @@
-interface:
-  display_name: "Deep Modules"
-  short_description: "Design deep modules with evidence"
-  default_prompt: "Use $deep-modules to judge this module's interface, seam, and depth with evidence before changing code."

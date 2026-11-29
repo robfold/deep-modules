@@ -1,10 +1,10 @@
 {
-  "name": "deep-modules",
-  "version": "0.2.0",
+  "name": "seam-sense",
+  "version": "0.3.0",
   "description": "Judge modules with one exact vocabulary and evidence, and survey a codebase for the few deepening candidates worth your time.",
   "author": {
     "name": "Rob"
   },
   "license": "MIT",
-  "repository": "https://github.com/robfold/deep-modules"
+  "repository": "https://github.com/robfold/seam-sense"
 }

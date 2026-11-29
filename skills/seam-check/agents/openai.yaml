@@ -1,0 +1,4 @@
+interface:
+  display_name: "Seam Check"
+  short_description: "Design deep modules with evidence"
+  default_prompt: "Use $seam-check to judge this module's interface, seam, and depth with evidence before changing code."

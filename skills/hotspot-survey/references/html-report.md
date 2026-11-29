@@ -5,7 +5,7 @@ The survey ends in one self-contained HTML file. It opens offline: no CDN, no ex
 ## Where it goes
 
 1. Resolve the temp directory: `$TMPDIR`, else `/tmp`; `%TEMP%` on Windows.
-2. Write `<tmpdir>/architecture-survey-<timestamp>.html`. A new file for each run.
+2. Write `<tmpdir>/hotspot-survey-<timestamp>.html`. A new file for each run.
 3. Open it (`open` on macOS, `xdg-open` on Linux, `start` on Windows) and print the absolute path.
 
 Never write the report into the repository.

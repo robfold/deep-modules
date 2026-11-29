@@ -1,10 +1,10 @@
 ---
-name: architecture-survey
-description: Survey a codebase for the few places where deepening a module would make the next changes cheaper, rank them by change history and evidence, show them in one offline HTML report, and walk the decisions for the one the user picks. Use when the user explicitly asks to survey a codebase for architecture improvements, find shallow modules or deepening opportunities, or see refactor candidates before choosing one. User-invoked only. Korean triggers "아키텍처 점검해", "구조 개선 후보 찾아", "얕은 모듈 찾아줘", "리팩터링 후보 보고서". To judge one module you already have in mind, use deep-modules.
+name: hotspot-survey
+description: Survey a codebase for the few places where deepening a module would make the next changes cheaper, rank them by change history and evidence, show them in one offline HTML report, and walk the decisions for the one the user picks. Use when the user explicitly asks to survey a codebase for architecture improvements, find shallow modules or deepening opportunities, or see refactor candidates before choosing one. User-invoked only. Korean triggers "아키텍처 점검해", "구조 개선 후보 찾아", "얕은 모듈 찾아줘", "리팩터링 후보 보고서". To judge one module you already have in mind, use seam-check.
 disable-model-invocation: true
 ---
 
-# Architecture Survey
+# Hotspot Survey
 
 Find the few places where deepening a module would make the next changes cheaper, show them with evidence in one offline report, and let the user pick. No interface is proposed and no code changes before the pick.
 
@@ -18,7 +18,7 @@ A survey without this skill fails in three ways:
 
 ### 1. Load the vocabulary
 
-Load the `deep-modules` skill from this repository first and use its words in every sentence. If it is not installed, tell the user to install both skills and stop.
+Load the `seam-check` skill from this repository first and use its words in every sentence. If it is not installed, tell the user to install both skills and stop.
 
 ### 2. Scope by change
 
@@ -36,7 +36,7 @@ Read the repository instructions, plus `GLOSSARY.md` and decision records under 
 
 ### 4. Test the suspects
 
-Run the deletion test on every suspect. Keep only candidates where deletion would concentrate complexity, not just move it. Classify each candidate's dependencies with the `deep-modules` deepening reference. Label each candidate by evidence:
+Run the deletion test on every suspect. Keep only candidates where deletion would concentrate complexity, not just move it. Classify each candidate's dependencies with the `seam-check` deepening reference. Label each candidate by evidence:
 
 - **Strong**: a hotspot in history, the deletion test passes, and a testable interface is visible.
 - **Worth exploring**: the deletion test passes, but change history or the test path is unconfirmed.

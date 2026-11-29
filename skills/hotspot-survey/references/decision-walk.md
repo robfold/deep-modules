@@ -1,6 +1,6 @@
 # Decision walk
 
-Use this after the user picks a candidate. It uses the words of the `deep-modules` skill.
+Use this after the user picks a candidate. It uses the words of the `seam-check` skill.
 
 ## Asking
 
@@ -9,7 +9,7 @@ Use this after the user picks a candidate. It uses the words of the `deep-module
 - Look up every fact in the code yourself. Ask the user only about intent and trade-offs.
 - Write each question so it makes sense on its own: name the candidate, the files, and what the answer changes.
 - Recommend an option only when you have evidence, and name the evidence. Without evidence, say "no recommendation" and give the options.
-- When the user wants alternatives compared, use the `deep-modules` design-it-twice reference.
+- When the user wants alternatives compared, use the `seam-check` design-it-twice reference.
 
 ## Closing
 

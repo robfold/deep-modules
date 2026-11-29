@@ -1,6 +1,0 @@
-interface:
-  display_name: "Architecture Survey"
-  short_description: "Find deepening candidates in one report"
-  default_prompt: "Use $architecture-survey to find shallow modules in this codebase and show the candidates in an offline HTML report before changing anything."
-policy:
-  allow_implicit_invocation: false

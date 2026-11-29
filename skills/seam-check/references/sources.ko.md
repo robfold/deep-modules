@@ -40,6 +40,6 @@ Matt Pocock의 MIT 프로젝트 [`mattpocock/skills`](https://github.com/mattpoc
 
 ## 함께 쓰는 스킬
 
-- 이 저장소의 [architecture-survey](../../architecture-survey/SKILL.md): 코드베이스를 훑어 깊게 만들 후보를 찾는다. 이 스킬의 낱말과 점검을 쓴다.
-- [shared-language](https://github.com/robfold/shared-language): 프로젝트의 도메인 용어를 `GLOSSARY.md`에 둔다. 모듈 이름이 도메인을 따르게 한다.
+- 이 저장소의 [hotspot-survey](../../hotspot-survey/SKILL.md): 코드베이스를 훑어 깊게 만들 후보를 찾는다. 이 스킬의 낱말과 점검을 쓴다.
+- [one-word-one-thing](https://github.com/robfold/one-word-one-thing): 프로젝트의 도메인 용어를 `GLOSSARY.md`에 둔다. 모듈 이름이 도메인을 따르게 한다.
 - [architecture-decisions](https://github.com/robfold/architecture-decisions): 되돌리기 비싼 seam이나 경계 선택을 기록한다.

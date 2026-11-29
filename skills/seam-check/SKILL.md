@@ -1,9 +1,9 @@
 ---
-name: deep-modules
-description: Judge and design modules with one exact vocabulary — interface, depth, seam, adapter, leverage, locality — and back every verdict with file paths, callers, and tests. Use when deciding a module's interface, where a seam goes, whether a module is shallow, or how to test it through its interface, or when another skill needs the deep-module vocabulary. Korean triggers "모듈 깊게 설계해", "인터페이스 줄여", "seam 어디에 둘까", "테스트하기 쉬운 구조로", "얕은 모듈인지 봐줘". To scan a whole codebase for candidates, use architecture-survey.
+name: seam-check
+description: Judge and design modules with one exact vocabulary — interface, depth, seam, adapter, leverage, locality — and back every verdict with file paths, callers, and tests. Use when deciding a module's interface, where a seam goes, whether a module is shallow, or how to test it through its interface, or when another skill needs the deep-module vocabulary. Korean triggers "모듈 깊게 설계해", "인터페이스 줄여", "seam 어디에 둘까", "테스트하기 쉬운 구조로", "얕은 모듈인지 봐줘". To scan a whole codebase for candidates, use hotspot-survey.
 ---
 
-# Deep Modules
+# Seam Check
 
 Put a lot of behaviour behind a small interface, place a seam only where something really varies, and test through that interface. Every verdict about a module carries the evidence behind it.
 
