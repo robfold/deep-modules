@@ -1,95 +1,88 @@
-# Deep Modules
+# deep-modules
 
-Find shallow modules, put seams only where something really varies, and test through the interface, with evidence for every verdict.
+English · [한국어](README.ko.md)
 
-Deep Modules is a pair of agent skills for code design. `deep-modules` gives the agent one exact vocabulary and four checks for judging a module. `architecture-survey` scans a codebase, shows the few refactor candidates worth your time in an offline HTML report, and walks the decisions for the one you pick.
+Two skills for code design. `deep-modules` gives the agent one exact vocabulary and four checks for judging a module, with evidence for every verdict. `architecture-survey` finds the few places where deepening a module would make the next changes cheaper, shows them in an offline report, and walks the decisions for the one you pick.
 
-English | [한국어](README.ko.md)
+- **Verdicts carry evidence.** "Shallow" comes with file paths, callers, and tests, and every line is labelled confirmed, inferred, or unknown.
+- **Seams only where something varies.** Two adapters make a seam. One adapter is a hypothetical seam, and no port gets built for it.
+- **Tests cross the seam callers cross.** New interface tests must fail on broken behaviour before an old test they replace is deleted.
+- **History picks the area.** The survey ranks hotspots and change coupling from `git log`, not how ugly the code looks.
+- **Nothing lands in your repository without consent.** The report goes to the temp folder and loads nothing from outside; glossary and decision-record edits are proposals.
+- **An empty report is a valid result.** Three strong candidates beat twelve weak ones.
 
-## What it prevents
+## Shape
 
-- Calling a module "shallow" from its name or file size, with no file paths or callers behind the claim.
-- Adding an interface, port, or seam for a single adapter.
-- Splitting a module into tiny testable pieces while the bugs move into the calls between them.
-- Tests that reach past the interface and break on every refactor.
-- A refactor list of twelve theoretical ideas when three are worth doing.
-- An architecture report that pulls scripts from the internet or lands in the repository.
+```
+architecture-survey   (you call it)
+  scope by hotspots and change coupling
+  → explore → deletion test → offline HTML report
+  → you pick one → decision walk → summary read back
+        │
+        └─ uses deep-modules: vocabulary, checks, dependency categories, design it twice
+```
 
-## What you get
+| Reference | Settles |
+|---|---|
+| [vocabulary.md](skills/deep-modules/references/vocabulary.md) | The exact words, the enabling point, and the kinds of seam |
+| [checks.md](skills/deep-modules/references/checks.md) | The four checks, the smells that point at shallow modules, shapes that test well |
+| [deepening.md](skills/deep-modules/references/deepening.md) | Dependency categories, seam rules, merging, and replacing tests |
+| [design-it-twice.md](skills/deep-modules/references/design-it-twice.md) | Comparing radically different interfaces before choosing one |
+| [hotspots.md](skills/architecture-survey/references/hotspots.md) | Change frequency, hotspots, change coupling, and surprise from `git log` |
+| [html-report.md](skills/architecture-survey/references/html-report.md) | The offline report: where it goes, the candidate card, the checks before opening |
+| [decision-walk.md](skills/architecture-survey/references/decision-walk.md) | One question per round, the closing summary, glossary and decision records |
 
-| Feature | How it works | Benefit |
-|---|---|---|
-| One vocabulary | Module, interface, depth, seam, adapter, leverage, locality, used exactly | Design talk and code names stay aligned |
-| Four checks | Deletion test, interface as test surface, adapter count, interface shrink | Judge a design by what callers and tests gain |
-| Evidence ledger | Every verdict split into confirmed facts, inferences, and unknowns | No made-up shallowness, no hidden guesses |
-| Evidence-based strength | `Strong` needs history, a passing deletion test, and a visible test path | Labels you can trust when choosing what to do first |
-| Offline report | One HTML file in the temp directory, inline CSS and SVG, no CDN | Opens anywhere and leaves the repository untouched |
-| One-question decision walk | Prerequisite decisions first, facts looked up in code, recommendations only with evidence | You decide the shape; the agent does the reading |
-| Replace, not layer | New interface tests must fail on a broken behaviour before old tests are deleted | Test coverage does not silently shrink |
-
-## Workflow
-
-`architecture-survey` follows **Scope → Explore → Test → Report → Pick → Walk**:
-
-1. Scope the scan to the area you named, or to hot spots in recent git history.
-2. Explore the code and note friction, reading `GLOSSARY.md` and `docs/adr/` if they exist.
-3. Run the deletion test on every suspect and classify its dependencies.
-4. Write an offline HTML report with before/after diagrams and an evidence section per candidate.
-5. Ask which candidate to explore.
-6. Walk the design decisions one question at a time, then summarise the chosen shape and open unknowns.
+Each skill folder also holds `SKILL.ko.md`, the same skill in Korean for people to read. The agent loads `SKILL.md`.
 
 ## Install
 
-With the [skills CLI](https://skills.sh):
+Claude Code:
 
-```sh
+```
+/plugin marketplace add robfold/deep-modules
+/plugin install deep-modules@deep-modules
+```
+
+Other agents, with the [skills CLI](https://skills.sh):
+
+```
 npx skills add robfold/deep-modules
 ```
 
-Or clone the repository and copy both skills into your user skills directory:
-
-```sh
-git clone https://github.com/robfold/deep-modules.git
-cd deep-modules
-mkdir -p ~/.agents/skills
-cp -R skills/deep-modules skills/architecture-survey ~/.agents/skills/
-```
-
-Install both. `architecture-survey` uses the vocabulary and references in `deep-modules`. For Claude Code, copy them to `~/.claude/skills/`; for Codex, to `~/.codex/skills/`.
+Or copy [`skills/deep-modules/`](skills/deep-modules/) and [`skills/architecture-survey/`](skills/architecture-survey/) into your agent's skills folder (for Claude Code, `~/.claude/skills/`). Install both: the survey uses the vocabulary and references in `deep-modules`.
 
 ## Use
 
-Survey a codebase (user-invoked only):
+Survey a codebase. It runs only when you call it: `/architecture-survey` in Claude Code, `$architecture-survey` in Codex.
 
 ```text
-$architecture-survey Focus on the billing code. Show me the candidates before you change anything.
+/architecture-survey Focus on the billing code. Show me the candidates before you change anything.
 ```
 
-Judge one design (the agent may also load this on its own):
+The survey:
+
+1. Scopes the scan to the area you named, or to hotspots and change coupling in the history.
+2. Reads the code, runs the deletion test on every suspect, and labels each candidate by its evidence.
+3. Writes an offline HTML report to the temp folder and asks which candidate to explore.
+4. Walks the design decisions one question at a time and reads the summary back before any code changes.
+
+Judge one module. The agent may also load this on its own (`$deep-modules` in Codex):
 
 ```text
-$deep-modules Is OrderService shallow? Show the callers and tests that support your answer.
+Is OrderService shallow? Show the callers and tests that support your answer.
 ```
-
-## Boundaries
-
-- No refactoring during the survey. Code changes start only after you choose a shape.
-- No writes to the repository without consent: the report goes to the temp directory, and glossary or decision-record edits are proposals.
-- No requirement for `GLOSSARY.md` or decision records. The skills use them when they exist.
-- No third-party scripts, fonts, or CDNs in the report.
-- No claim that every awkward module needs deepening. An empty report is a valid result.
-
-## Credits
-
-Redesigned from Matt Pocock's MIT project [`mattpocock/skills`](https://github.com/mattpocock/skills): its `codebase-design` and `improve-codebase-architecture` skills. The vocabulary, the deletion test, the adapter rule, and the design-it-twice pattern are his ideas. The text is new, and so are the evidence ledger, the evidence-based strength labels, the offline report, the inline decision walk, and the rule that new tests must prove they fail before old ones are deleted.
 
 ## Sources
 
-- John Ousterhout, *A Philosophy of Software Design* (Yaknyam Press, 2nd ed., 2021): deep modules and "design it twice".
-- Michael Feathers, *Working Effectively with Legacy Code* (Prentice Hall, 2004): seams.
-- Alistair Cockburn, [Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture/): ports and adapters.
-- Matt Pocock, [`mattpocock/skills`](https://github.com/mattpocock/skills) (MIT).
+The rules were checked against four books:
+
+- Michael Feathers, *Working Effectively with Legacy Code*
+- Martin Fowler, *Refactoring*, 2nd ed.
+- Eric Evans, *Domain-Driven Design*
+- Adam Tornhill, *Software Design X-Rays*
+
+Redesigned from Matt Pocock's MIT project [`mattpocock/skills`](https://github.com/mattpocock/skills) (`codebase-design`, `improve-codebase-architecture`). The wording is new. [deep-modules sources](skills/deep-modules/references/sources.md) and [architecture-survey sources](skills/architecture-survey/references/sources.md) list the sections read, which rules came from something that happened, and which were set in advance.
 
 ## License
 
-MIT. Copyright (c) 2026 Matt Pocock. Copyright (c) 2026 Rob.
+[MIT](LICENSE). Copyright (c) 2026 Matt Pocock. Copyright (c) 2026 Rob.
