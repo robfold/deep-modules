@@ -38,6 +38,6 @@ Matt Pocock의 MIT 프로젝트 [`mattpocock/skills`](https://github.com/mattpoc
 
 ## 함께 쓰는 스킬
 
-- 이 저장소의 [deep-modules](../../deep-modules/SKILL.md): 이 훑기가 쓰는 용어, 점검, 의존성 종류, design-it-twice 방식.
-- [shared-language](https://github.com/robfold/shared-language): `GLOSSARY.md`를 관리한다. 훑기는 이 파일을 읽고 수정을 제안한다.
+- 이 저장소의 [seam-check](../../seam-check/SKILL.md): 이 훑기가 쓰는 용어, 점검, 의존성 종류, design-it-twice 방식.
+- [one-word-one-thing](https://github.com/robfold/one-word-one-thing): `GLOSSARY.md`를 관리한다. 훑기는 이 파일을 읽고 수정을 제안한다.
 - [architecture-decisions](https://github.com/robfold/architecture-decisions): 후보를 왜 버렸는지, seam을 왜 골랐는지 기록한다.

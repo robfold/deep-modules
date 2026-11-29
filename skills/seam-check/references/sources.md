@@ -38,6 +38,6 @@ Redesigned from Matt Pocock's MIT project [`mattpocock/skills`](https://github.c
 
 ## Related skills
 
-- [architecture-survey](../../architecture-survey/SKILL.md), in this repository: scans a codebase for deepening candidates and uses this skill's words and checks.
-- [shared-language](https://github.com/robfold/shared-language): keeps the project's domain terms in `GLOSSARY.md`, so module names follow the domain.
+- [hotspot-survey](../../hotspot-survey/SKILL.md), in this repository: scans a codebase for deepening candidates and uses this skill's words and checks.
+- [one-word-one-thing](https://github.com/robfold/one-word-one-thing): keeps the project's domain terms in `GLOSSARY.md`, so module names follow the domain.
 - [architecture-decisions](https://github.com/robfold/architecture-decisions): records a seam or boundary choice that is expensive to reverse.

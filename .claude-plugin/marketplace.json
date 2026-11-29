@@ -1,14 +1,14 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "deep-modules",
+  "name": "seam-sense",
   "description": "Deep modules with evidence: exact vocabulary, four checks, and a history-driven architecture survey with an offline report.",
   "owner": {
     "name": "Rob"
   },
   "plugins": [
     {
-      "name": "deep-modules",
-      "description": "deep-modules (vocabulary, checks, seams, test swaps) and architecture-survey (hotspots, change coupling, offline report, decision walk).",
+      "name": "seam-sense",
+      "description": "seam-check (vocabulary, checks, seams, test swaps) and hotspot-survey (hotspots, change coupling, offline report, decision walk).",
       "source": "./",
       "category": "development"
     }

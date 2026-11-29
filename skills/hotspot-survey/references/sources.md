@@ -36,6 +36,6 @@ Redesigned from Matt Pocock's MIT project [`mattpocock/skills`](https://github.c
 
 ## Related skills
 
-- [deep-modules](../../deep-modules/SKILL.md), in this repository: the vocabulary, checks, dependency categories, and design-it-twice pattern this survey uses.
-- [shared-language](https://github.com/robfold/shared-language): keeps `GLOSSARY.md`, which the survey reads and proposes edits to.
+- [seam-check](../../seam-check/SKILL.md), in this repository: the vocabulary, checks, dependency categories, and design-it-twice pattern this survey uses.
+- [one-word-one-thing](https://github.com/robfold/one-word-one-thing): keeps `GLOSSARY.md`, which the survey reads and proposes edits to.
 - [architecture-decisions](https://github.com/robfold/architecture-decisions): records why a candidate was rejected or a seam was chosen.

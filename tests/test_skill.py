@@ -6,8 +6,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
-DEEP = SKILLS / "deep-modules"
-SURVEY = SKILLS / "architecture-survey"
+DEEP = SKILLS / "seam-check"
+SURVEY = SKILLS / "hotspot-survey"
 DEEP_REFS = DEEP / "references"
 SURVEY_REFS = SURVEY / "references"
 README = ROOT / "README.md"
@@ -45,10 +45,10 @@ def section(text, title):
 class DeepModulesSkillTest(unittest.TestCase):
     def test_frontmatter_is_discoverable(self):
         meta = frontmatter(DEEP / "SKILL.md")
-        self.assertRegex(meta, r"(?m)^name: deep-modules$")
+        self.assertRegex(meta, r"(?m)^name: seam-check$")
         self.assertIn("Use when", meta)
         self.assertIn("Korean triggers", meta)
-        self.assertIn("use architecture-survey", meta)
+        self.assertIn("use hotspot-survey", meta)
         self.assertNotIn("disable-model-invocation", meta)
         self.assertNotIn("TODO", read(DEEP / "SKILL.md"))
 
@@ -147,8 +147,8 @@ class DeepModulesSkillTest(unittest.TestCase):
 
     def test_ui_metadata_invokes_the_skill(self):
         text = read(DEEP / "agents" / "openai.yaml")
-        self.assertIn('display_name: "Deep Modules"', text)
-        self.assertIn("$deep-modules", text)
+        self.assertIn('display_name: "Seam Check"', text)
+        self.assertIn("$seam-check", text)
 
     def test_skill_stays_small(self):
         self.assertLessEqual(words(DEEP / "SKILL.md"), 900)
@@ -157,11 +157,11 @@ class DeepModulesSkillTest(unittest.TestCase):
 class ArchitectureSurveySkillTest(unittest.TestCase):
     def test_frontmatter_is_user_invoked(self):
         meta = frontmatter(SURVEY / "SKILL.md")
-        self.assertRegex(meta, r"(?m)^name: architecture-survey$")
+        self.assertRegex(meta, r"(?m)^name: hotspot-survey$")
         self.assertIn("Use when", meta)
         self.assertRegex(meta, r"(?m)^disable-model-invocation: true$")
         self.assertIn("Korean triggers", meta)
-        self.assertIn("use deep-modules", meta)
+        self.assertIn("use seam-check", meta)
         self.assertNotIn("TODO", read(SURVEY / "SKILL.md"))
 
     def test_house_shape(self):
@@ -176,7 +176,7 @@ class ArchitectureSurveySkillTest(unittest.TestCase):
     def test_workflow_is_explicit(self):
         text = read(SURVEY / "SKILL.md")
         for phrase in (
-            "Load the `deep-modules` skill",
+            "Load the `seam-check` skill",
             "**change frequency**",
             "**change coupling**",
             "**surprise**",
@@ -251,8 +251,8 @@ class ArchitectureSurveySkillTest(unittest.TestCase):
 
     def test_ui_metadata_blocks_implicit_invocation(self):
         text = read(SURVEY / "agents" / "openai.yaml")
-        self.assertIn('display_name: "Architecture Survey"', text)
-        self.assertIn("$architecture-survey", text)
+        self.assertIn('display_name: "Hotspot Survey"', text)
+        self.assertIn("$hotspot-survey", text)
         self.assertIn("allow_implicit_invocation: false", text)
 
     def test_skill_stays_small(self):
@@ -261,7 +261,7 @@ class ArchitectureSurveySkillTest(unittest.TestCase):
 
 class KoreanParityTest(unittest.TestCase):
     def test_skill_ko_mirrors_skill(self):
-        for skill, title in ((DEEP, "Deep Modules"), (SURVEY, "Architecture Survey")):
+        for skill, title in ((DEEP, "Seam Check"), (SURVEY, "Hotspot Survey")):
             ko = skill / "SKILL.ko.md"
             self.assertTrue(ko.is_file(), ko)
             text = read(ko)
@@ -322,14 +322,14 @@ class PublicSurfaceTest(unittest.TestCase):
 
     def test_plugin_manifests(self):
         plugin = json.loads(read(PLUGIN))
-        self.assertEqual(plugin["name"], "deep-modules")
-        self.assertEqual(plugin["version"], "0.2.0")
+        self.assertEqual(plugin["name"], "seam-sense")
+        self.assertEqual(plugin["version"], "0.3.0")
         self.assertEqual(plugin["author"]["name"], "Rob")
         self.assertEqual(plugin["license"], "MIT")
-        self.assertEqual(plugin["repository"], "https://github.com/robfold/deep-modules")
+        self.assertEqual(plugin["repository"], "https://github.com/robfold/seam-sense")
         market = json.loads(read(MARKET))
-        self.assertEqual(market["name"], "deep-modules")
-        self.assertEqual(market["plugins"][0]["name"], "deep-modules")
+        self.assertEqual(market["name"], "seam-sense")
+        self.assertEqual(market["plugins"][0]["name"], "seam-sense")
         self.assertEqual(market["plugins"][0]["source"], "./")
 
     def test_readmes_share_the_promise_and_install_path(self):
@@ -338,13 +338,13 @@ class PublicSurfaceTest(unittest.TestCase):
         self.assertIn("with evidence for every verdict", english)
         self.assertIn("판정마다 근거를 붙입니다", korean)
         for text in (english, korean):
-            self.assertIn("/plugin marketplace add robfold/deep-modules", text)
-            self.assertIn("/plugin install deep-modules@deep-modules", text)
-            self.assertIn("npx skills add robfold/deep-modules", text)
-            self.assertIn("skills/deep-modules/", text)
-            self.assertIn("skills/architecture-survey/", text)
+            self.assertIn("/plugin marketplace add robfold/seam-sense", text)
+            self.assertIn("/plugin install seam-sense@seam-sense", text)
+            self.assertIn("npx skills add robfold/seam-sense", text)
+            self.assertIn("skills/seam-check/", text)
+            self.assertIn("skills/hotspot-survey/", text)
             self.assertIn("SKILL.ko.md", text)
-            self.assertIn("/architecture-survey", text)
+            self.assertIn("/hotspot-survey", text)
 
     def test_sources_are_attributed(self):
         for text in (read(README), read(README_KO)):
@@ -377,6 +377,21 @@ class PublicSurfaceTest(unittest.TestCase):
                 continue
             text = path.read_text(encoding="utf-8")
             self.assertIsNone(forbidden.search(text), path)
+
+
+class OldNamesTest(unittest.TestCase):
+    OLD = ("deep-modules", "architecture-survey")
+
+    def test_old_names_are_not_used_as_names_outside_upstream(self):
+        for path in sorted(ROOT.rglob("*")):
+            if not path.is_file() or ".git" in path.parts or "tests" in path.parts or path.suffix == ".pyc":
+                continue
+            text = path.read_text(encoding="utf-8")
+            text = re.sub(r"(?ms)^## Upstream\n.*?(?=^## |\Z)", "", text)
+            for old in self.OLD:
+                for pattern in ("$" + old, "skills/" + old, "robfold/" + old, "robfold.dev/" + old):
+                    self.assertIsNone(re.search(re.escape(pattern) + r"(?![\w-])", text), f"{path.relative_to(ROOT)}: {pattern}")
+                self.assertIsNone(re.search(r"(?m)^name: " + re.escape(old) + "$", text), f"{path.relative_to(ROOT)}: name: {old}")
 
 
 if __name__ == "__main__":
