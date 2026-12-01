@@ -74,6 +74,12 @@ npx skills add robfold/seam-sense
 OrderService가 얕은 모듈이야? 근거가 되는 호출처와 테스트를 보여 줘.
 ```
 
+## 시험
+
+```sh
+python3 -m unittest discover -s tests
+```
+
 ## 출처
 
 규칙은 책 네 권과 대조했습니다.
