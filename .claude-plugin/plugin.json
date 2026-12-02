@@ -6,5 +6,6 @@
     "name": "Rob"
   },
   "license": "MIT",
-  "repository": "https://github.com/robfold/seam-sense"
+  "repository": "https://github.com/robfold/seam-sense",
+  "homepage": "https://github.com/robfold/seam-sense#readme"
 }
