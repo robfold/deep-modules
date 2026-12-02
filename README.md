@@ -74,6 +74,12 @@ Judge one module. The agent may also load this on its own (`$seam-check` in Code
 Is OrderService shallow? Show the callers and tests that support your answer.
 ```
 
+## Testing
+
+```sh
+python3 -m unittest discover -s tests
+```
+
 ## Sources
 
 The rules were checked against four books:
